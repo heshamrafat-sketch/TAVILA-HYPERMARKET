@@ -1,8 +1,10 @@
+
 import { useState } from 'react';
+import OffersSection from './OffersSection';
 import {
   Search, ShoppingCart, UserRound, MapPin, Menu,
   ChevronLeft, Truck, ShieldCheck, Headset, Plus,
-  Minus, Heart, Tag, Package, Store
+  Minus, Heart, Tag, Store
 } from 'lucide-react';
 
 const categories = [
@@ -38,6 +40,7 @@ function App() {
   const addToCart = (product: typeof products[number]) => {
     setCart(current => {
       const exists = current.find(item => item.id === product.id);
+
       if (exists) {
         return current.map(item =>
           item.id === product.id
@@ -45,6 +48,7 @@ function App() {
             : item
         );
       }
+
       return [...current, { ...product, quantity: 1 }];
     });
   };
@@ -52,21 +56,27 @@ function App() {
   const changeQuantity = (id: number, amount: number) => {
     setCart(current =>
       current
-        .map(item => item.id === id
-          ? { ...item, quantity: item.quantity + amount }
-          : item
+        .map(item =>
+          item.id === id
+            ? { ...item, quantity: item.quantity + amount }
+            : item
         )
         .filter(item => item.quantity > 0)
     );
   };
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const cartTotal = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
   const filteredProducts = products.filter(product => {
     const matchesSearch = product.name.includes(search);
-    const matchesCategory = activeCategory === 'الكل' ||
+    const matchesCategory =
+      activeCategory === 'الكل' ||
       product.category === activeCategory;
+
     return matchesSearch && matchesCategory;
   });
 
@@ -78,7 +88,10 @@ function App() {
 
       <header className="header">
         <div className="header-main">
-          <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>
+          <button
+            className="menu-button"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
             <Menu size={23} />
           </button>
 
@@ -113,10 +126,19 @@ function App() {
             <span>حسابي</span>
           </button>
 
-          <button className="header-action cart-action">
+          <button
+            className="header-action cart-action"
+            onClick={() =>
+              document.getElementById('cart')?.scrollIntoView({
+                behavior: 'smooth'
+              })
+            }
+          >
             <ShoppingCart size={23} />
             <span>السلة</span>
-            {cartCount > 0 && <b className="cart-count">{cartCount}</b>}
+            {cartCount > 0 && (
+              <b className="cart-count">{cartCount}</b>
+            )}
           </button>
         </div>
 
@@ -134,16 +156,28 @@ function App() {
         <section className="hero">
           <div className="hero-content">
             <span className="hero-label">مرحباً بك في عالم تافيلا</span>
-            <h1>كل احتياجاتك<br /><span>في مكان واحد</span></h1>
+
+            <h1>
+              كل احتياجاتك
+              <br />
+              <span>في مكان واحد</span>
+            </h1>
+
             <p>
               تسوق كل ما تحتاجه للبيت أو لنشاطك التجاري،
               بأسعار التجزئة والجملة ومن مكان واحد.
             </p>
+
             <div className="hero-buttons">
-              <a href="#products" className="primary-button">تسوق الآن</a>
-              <a href="#business" className="secondary-button">طلبات الجملة</a>
+              <a href="#products" className="primary-button">
+                تسوق الآن
+              </a>
+              <a href="#business" className="secondary-button">
+                طلبات الجملة
+              </a>
             </div>
           </div>
+
           <div className="hero-art">
             <div className="hero-circle">
               <span>🛍️</span>
@@ -157,10 +191,37 @@ function App() {
         </section>
 
         <section className="benefits">
-          <div><Truck /><span><strong>توصيل للمنزل</strong><small>اطلب واحنا نوصلك</small></span></div>
-          <div><ShieldCheck /><span><strong>جودة موثوقة</strong><small>منتجات مختارة بعناية</small></span></div>
-          <div><Tag /><span><strong>أسعار منافسة</strong><small>عروض للجملة والتجزئة</small></span></div>
-          <div><Headset /><span><strong>خدمة العملاء</strong><small>دايماً في خدمتك</small></span></div>
+          <div>
+            <Truck />
+            <span>
+              <strong>توصيل للمنزل</strong>
+              <small>اطلب واحنا نوصلك</small>
+            </span>
+          </div>
+
+          <div>
+            <ShieldCheck />
+            <span>
+              <strong>جودة موثوقة</strong>
+              <small>منتجات مختارة بعناية</small>
+            </span>
+          </div>
+
+          <div>
+            <Tag />
+            <span>
+              <strong>أسعار منافسة</strong>
+              <small>عروض للجملة والتجزئة</small>
+            </span>
+          </div>
+
+          <div>
+            <Headset />
+            <span>
+              <strong>خدمة العملاء</strong>
+              <small>دايماً في خدمتك</small>
+            </span>
+          </div>
         </section>
 
         <section className="section" id="categories">
@@ -169,7 +230,10 @@ function App() {
               <span className="section-kicker">اكتشف تافيلا</span>
               <h2>تسوق حسب الأقسام</h2>
             </div>
-            <a href="#products">عرض المنتجات <ChevronLeft size={17} /></a>
+
+            <a href="#products">
+              عرض المنتجات <ChevronLeft size={17} />
+            </a>
           </div>
 
           <div className="categories-grid">
@@ -179,7 +243,9 @@ function App() {
                 key={category.name}
                 onClick={() => {
                   setActiveCategory(category.name);
-                  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+                  document
+                    .getElementById('products')
+                    ?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
                 <span className="category-icon">{category.icon}</span>
@@ -190,15 +256,10 @@ function App() {
           </div>
         </section>
 
-        <section className="offer-banner" id="offers">
-          <div>
-            <span>عروض تافيلا</span>
-            <h2>وفر أكتر مع كل طلب</h2>
-            <p>اكتشف عروضنا واختياراتنا المميزة للأفراد وأصحاب الأعمال.</p>
-            <a href="#products">اكتشف العروض</a>
-          </div>
-          <div className="offer-emoji">🎁</div>
-        </section>
+        {/* قسم العروض الجديد */}
+        <div id="offers">
+          <OffersSection />
+        </div>
 
         <section className="section" id="products">
           <div className="section-heading">
@@ -206,14 +267,19 @@ function App() {
               <span className="section-kicker">اختياراتنا ليك</span>
               <h2>منتجات مميزة</h2>
             </div>
-            <span className="products-note">أسعار تجريبية للعرض</span>
+
+            <span className="products-note">
+              أسعار تجريبية للعرض
+            </span>
           </div>
 
           <div className="product-filters">
             {['الكل', 'الزيوت', 'الحبوب', 'الألبان', 'البقالة'].map(item => (
               <button
                 key={item}
-                className={activeCategory === item ? 'filter-active' : ''}
+                className={
+                  activeCategory === item ? 'filter-active' : ''
+                }
                 onClick={() => setActiveCategory(item)}
               >
                 {item}
@@ -224,66 +290,111 @@ function App() {
           <div className="products-grid">
             {filteredProducts.map(product => (
               <article className="product-card" key={product.id}>
-                <button className="favorite"><Heart size={18} /></button>
+                <button className="favorite">
+                  <Heart size={18} />
+                </button>
+
                 <div className="product-image">{product.emoji}</div>
+
                 <div className="product-info">
                   <small>{product.category}</small>
                   <h3>{product.name}</h3>
                   <span className="product-unit">{product.unit}</span>
+
                   <div className="price-line">
                     <strong>{product.price} ج.م</strong>
                     <del>{product.oldPrice} ج.م</del>
                   </div>
-                  <button className="add-button" onClick={() => addToCart(product)}>
+
+                  <button
+                    className="add-button"
+                    onClick={() => addToCart(product)}
+                  >
                     <Plus size={17} /> أضف للسلة
                   </button>
                 </div>
               </article>
             ))}
+
             {filteredProducts.length === 0 && (
-              <p className="empty-products">لا توجد منتجات مطابقة للبحث حالياً.</p>
+              <p className="empty-products">
+                لا توجد منتجات مطابقة للبحث حالياً.
+              </p>
             )}
           </div>
         </section>
 
         <section className="business-section" id="business">
-          <div className="business-icon"><Store size={42} /></div>
+          <div className="business-icon">
+            <Store size={42} />
+          </div>
+
           <div>
             <span>لأصحاب الأنشطة التجارية</span>
             <h2>تافيلا للأعمال والجملة</h2>
-            <p>حلول توريد وشراء بالكميات، وأسعار مخصصة للتجار والشركات والمطاعم.</p>
+            <p>
+              حلول توريد وشراء بالكميات، وأسعار مخصصة للتجار
+              والشركات والمطاعم.
+            </p>
           </div>
+
           <a href="mailto:info@tavila.com">تواصل معنا</a>
         </section>
 
-        <section className="cart-section">
+        <section className="cart-section" id="cart">
           <div className="section-heading">
             <div>
               <span className="section-kicker">مشترياتك</span>
               <h2>سلة التسوق</h2>
             </div>
+
             <span>{cartCount} منتج</span>
           </div>
 
           {cart.length === 0 ? (
-            <p className="empty-cart">السلة فارغة حالياً. ابدأ التسوق وأضف منتجاتك.</p>
+            <p className="empty-cart">
+              السلة فارغة حالياً. ابدأ التسوق وأضف منتجاتك.
+            </p>
           ) : (
             <>
               {cart.map(item => (
                 <div className="cart-row" key={item.id}>
-                  <span className="cart-product-emoji">{item.emoji}</span>
+                  <span className="cart-product-emoji">
+                    {item.emoji}
+                  </span>
+
                   <strong>{item.name}</strong>
+
                   <div className="quantity-control">
-                    <button onClick={() => changeQuantity(item.id, -1)}><Minus size={15} /></button>
+                    <button
+                      onClick={() => changeQuantity(item.id, -1)}
+                    >
+                      <Minus size={15} />
+                    </button>
+
                     <span>{item.quantity}</span>
-                    <button onClick={() => changeQuantity(item.id, 1)}><Plus size={15} /></button>
+
+                    <button
+                      onClick={() => changeQuantity(item.id, 1)}
+                    >
+                      <Plus size={15} />
+                    </button>
                   </div>
-                  <strong>{item.price * item.quantity} ج.م</strong>
+
+                  <strong>
+                    {item.price * item.quantity} ج.م
+                  </strong>
                 </div>
               ))}
+
               <div className="cart-total">
                 <strong>الإجمالي: {cartTotal} ج.م</strong>
-                <button onClick={() => alert('سيتم تفعيل إتمام الطلب بعد ربط نظام الطلبات.')}>
+
+                <button
+                  onClick={() =>
+                    alert('سيتم تفعيل إتمام الطلب بعد ربط نظام الطلبات.')
+                  }
+                >
                   إتمام الطلب
                 </button>
               </div>
@@ -297,8 +408,12 @@ function App() {
           <strong>TAVILA | تافيلا</strong>
           <p>كل احتياجاتك في مكان واحد</p>
         </div>
+
         <p>منصة تسوق إلكترونية للجملة والتجزئة.</p>
-        <small>© {new Date().getFullYear()} TAVILA. جميع الحقوق محفوظة.</small>
+
+        <small>
+          © {new Date().getFullYear()} TAVILA. جميع الحقوق محفوظة.
+        </small>
       </footer>
     </div>
   );
